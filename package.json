@@ -1,0 +1,60 @@
+{
+  "name": "ms-helper",
+  "version": "1.0.0",
+  "description": "Standalone desktop hub that bundles a companion browser extension (offline)",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:win:nsis": "electron-builder --win nsis",
+    "dist:win:msi": "electron-builder --win msi",
+    "dist:win:zip": "electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "ps-list": "^8.1.1"
+  },
+  "build": {
+    "appId": "com.mshelper.app",
+    "productName": "MS Helper",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "extension",
+        "to": "extension",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    },
+    "msi": {
+      "oneClick": false,
+      "createDesktopShortcut": true
+    }
+  }
+}

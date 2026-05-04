@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "MS Helper Companion",
+  "version": "1.0.0",
+  "description": "Dummy bundled companion extension (offline, shipped inside MS Helper).",
+  "action": {
+    "default_title": "MS Helper",
+    "default_popup": "popup.html"
+  },
+  "permissions": []
+}

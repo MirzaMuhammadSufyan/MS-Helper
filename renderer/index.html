@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MS Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>MS Helper</h1>
+        <p class="lede">
+          Companion extension is bundled inside this app (offline). Your browser loads it via
+          <code>--load-extension</code> for that session — no web store.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <p id="status" class="muted">Checking bundled extension…</p>
+        <p class="path"><span class="label">Folder:</span> <code id="extPath"></code></p>
+      </section>
+
+      <section class="panel actions">
+        <h2>Browser</h2>
+        <button type="button" id="btnLaunch" class="primary">Open Chrome/Edge with extension</button>
+        <button type="button" id="btnExtPage">Open extensions page</button>
+        <button type="button" id="btnFolder">Open extension folder</button>
+        <button type="button" id="btnQuit" class="ghost">Exit MS Helper</button>
+        <p id="actionMsg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <section class="panel note">
+        <h2>Permanent install (optional)</h2>
+        <p>
+          Browsers block silent permanent installs from random apps. To keep the extension after closing
+          the browser: enable <strong>Developer mode</strong> on <code>chrome://extensions</code>, then
+          <strong>Load unpacked</strong> and choose the folder above.
+        </p>
+        <p class="subtle">
+          MS Helper runs in background on Windows to detect Chrome/Edge startup and prompt the user.
+        </p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
